@@ -179,7 +179,7 @@ services:
       start_period: 10s
     restart: unless-stopped
     environment:
-      NEO4J_AUTH: ${NEO4J_USERNAME:?missing}/${NEO4J_PASSWORD:?missing}
+      NEO4J_AUTH: neo4j/neo4j123456
       NEO4J_dbms_default__database: "neo4j"
       # APOC core ships in the image; get_knowledge_graph needs it.
       NEO4J_PLUGINS: '["apoc"]'
@@ -192,8 +192,8 @@ services:
     environment:
       ETCD_ENDPOINTS: milvus-etcd:2379
       MINIO_ADDRESS: milvus-minio:9000
-      MINIO_ACCESS_KEY_ID: "${MINIO_ACCESS_KEY_ID:?missing}"
-      MINIO_SECRET_ACCESS_KEY: "${MINIO_SECRET_ACCESS_KEY:?missing}"
+      MINIO_ACCESS_KEY_ID: "minioadmin"
+      MINIO_SECRET_ACCESS_KEY: "minioadmin"
     # ports:
     #   - "19530:19530"
     #   - "9091:9091"
@@ -244,8 +244,8 @@ services:
   milvus-minio:
     image: milvusdb/minio:RELEASE.2024-12-18T13-15-44Z
     environment:
-      MINIO_ROOT_USER: "${MINIO_ACCESS_KEY_ID:?missing}"
-      MINIO_ROOT_PASSWORD: "${MINIO_SECRET_ACCESS_KEY:?missing}"
+      MINIO_ROOT_USER: "minioadmin"
+      MINIO_ROOT_PASSWORD: "minioadmin"
     volumes:
       - milvus-minio_data:/minio_data
     command: minio server /minio_data --console-address ":9001"
