@@ -1,0 +1,32 @@
+name: Export Docker Compose Images (ARM64)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-and-save:
+    # 直接使用 GitHub 官方 ARM64 运行器（公开仓库免费）
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 拉取并构建 ARM64 镜像
+        run: |
+          docker compose -f docker-compose.yml pull --ignore-pull-failures
+          docker compose -f docker-compose.yml build
+
+      - name: 导出所有镜像为 docker.tar
+        run: |
+          IMAGES=$(docker compose -f docker-compose.yml config --images | sort -u)
+          echo "准备导出以下 ARM64 镜像："
+          echo "$IMAGES"
+          docker save -o docker.tar $IMAGES
+          ls -lh docker.tar
+
+      - name: 上传 docker.tar 供下载
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-images-arm64
+          path: docker.tar
+          retention-days: 3
